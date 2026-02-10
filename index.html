@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Quiz – Materiale Electrotehnice</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">Quiz – Materiale Electrotehnice</div>
+        <div class="subtitle">Mod antrenament</div>
+      </div>
+
+      <!-- Debug toggle (mic, discret) -->
+      <label class="debug-toggle" title="Doar pentru debugging. Amesteca variantele la grila.">
+        <input id="shuffleToggle" type="checkbox" checked />
+        <span>random</span>
+      </label>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card">
+      <h1>Start quiz</h1>
+      <p class="muted">
+        Poți activa/dezactiva <b>random</b> pentru a controla ordinea răspunsurilor
+        la întrebările grilă (util doar pentru debugging).
+      </p>
+
+      <button id="startBtn" class="btn primary">
+        Începe quiz-ul
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="card hidden" aria-live="polite">
+
+      <div class="meta">
+        <div id="counter" class="counter">
+          Întrebarea 1 / 10
+        </div>
+
+        <div id="scoreBadge" class="badge">
+          Scor: 0
+        </div>
+      </div>
+
+      <!-- INTREBARE -->
+      <h2 id="questionText" class="question">
+        <!-- text din JS -->
+      </h2>
+
+      <!-- hint (pentru enumerari / definitii) -->
+      <div id="questionHint" class="hint hidden"></div>
+
+      <!-- ZONA RASPUNS -->
+      <div id="answerArea" class="answers">
+        <!-- generat din JS -->
+      </div>
+
+      <!-- FEEDBACK -->
+      <div id="feedback" class="feedback hidden"></div>
+
+      <!-- ACTIUNI -->
+      <div class="actions">
+        <button id="checkBtn" class="btn">
+          Verifică răspunsul
+        </button>
+
+        <button id="nextBtn" class="btn primary hidden">
+          Următoarea întrebare
+        </button>
+      </div>
+
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="card hidden">
+      <h1>Quiz terminat</h1>
+
+      <p id="finalText" class="muted">
+        <!-- completat din JS -->
+      </p>
+
+      <button id="restartBtn" class="btn primary">
+        Reîncepe
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ⚠️ ORDINEA SCRIPTURILOR ESTE IMPORTANTĂ -->
+  <!-- 1️⃣ Intrebarile -->
+  <script src="questions.js"></script>
+
+  <!-- 2️⃣ Logica quiz-ului -->
+  <script src="script.js"></script>
+
+</body>
+</html>
